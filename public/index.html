@@ -2,930 +2,1027 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Unknown.xyz — The Unknown Starts Here</title>
-<meta name="description" content="Fully undetected, premium underground tools. Zero logs. Zero traces. Maximum power."/>
-<meta property="og:title" content="Unknown.xyz — The Unknown Starts Here"/>
-<meta property="og:description" content="Fully undetected underground tools. Zero logs. Zero traces."/>
-<meta property="og:type" content="website"/>
-<meta name="theme-color" content="#000000"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Unknown.xyz</title>
+<meta name="description" content="The Unknown Starts Here. Premium tools, fully undetected."/>
+<meta name="theme-color" content="#000"/>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;700;800;900&family=JetBrains+Mono:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+
 <style>
+/* ═══════════════════════════════════════════
+   RESET + ROOT
+═══════════════════════════════════════════ */
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-
 :root{
-  --black:#000000;
-  --surface:#07070d;
-  --surface2:#0d0d18;
-  --glass:rgba(138,43,226,0.06);
-  --border:rgba(138,43,226,0.16);
-  --border-bright:rgba(168,85,247,0.35);
-  --purple:#8a2be2;
-  --purple-mid:#a020f0;
-  --purple-bright:#a855f7;
-  --purple-neon:#c084fc;
-  --purple-pale:#e9d5ff;
-  --white:#f0e8ff;
-  --muted:#5a5270;
-  --muted-bright:#8878a8;
-  --green:#22c55e;
-  --glow-xs:0 0 8px rgba(168,85,247,0.3);
-  --glow-sm:0 0 16px rgba(168,85,247,0.4);
-  --glow-md:0 0 32px rgba(168,85,247,0.35),0 0 64px rgba(138,43,226,0.18);
-  --glow-lg:0 0 64px rgba(168,85,247,0.45),0 0 128px rgba(138,43,226,0.28);
-  --glow-text:0 0 20px rgba(192,132,252,0.6);
+  --bg:#000;
+  --bg1:#06060a;
+  --bg2:#0c0c14;
+  --p:#7c3aed;
+  --p2:#9333ea;
+  --p3:#a855f7;
+  --p4:#c084fc;
+  --p5:#e9d5ff;
+  --w:#f5f0ff;
+  --w2:rgba(245,240,255,0.6);
+  --w3:rgba(245,240,255,0.35);
+  --w4:rgba(245,240,255,0.15);
+  --w5:rgba(245,240,255,0.06);
+  --line:rgba(124,58,237,0.14);
+  --line2:rgba(124,58,237,0.28);
+  --glow:0 0 40px rgba(124,58,237,0.3);
+  --glow2:0 0 80px rgba(124,58,237,0.25),0 0 160px rgba(124,58,237,0.12);
+  --r:4px;
+  --r2:8px;
+  --font:'Outfit',sans-serif;
+  --mono:'JetBrains Mono',monospace;
 }
-
 html{scroll-behavior:smooth}
-
-body{
-  background:var(--black);
-  color:var(--white);
-  font-family:'Syne',sans-serif;
-  overflow-x:hidden;
-  cursor:none;
-}
-
-/* ── SCROLLBAR ── */
+body{background:var(--bg);color:var(--w);font-family:var(--font);overflow-x:hidden;cursor:none;-webkit-font-smoothing:antialiased}
 ::-webkit-scrollbar{width:2px}
-::-webkit-scrollbar-track{background:var(--black)}
-::-webkit-scrollbar-thumb{background:var(--purple);border-radius:1px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--p);border-radius:1px}
+a{text-decoration:none;color:inherit}
+img{display:block}
 
-/* ── CURSOR ── */
-#cur{position:fixed;top:0;left:0;z-index:9999;pointer-events:none}
-#cur-d{
-  width:5px;height:5px;
-  background:var(--purple-neon);
-  border-radius:50%;
-  position:absolute;
-  transform:translate(-50%,-50%);
-  box-shadow:var(--glow-sm);
-  transition:width .12s,height .12s,background .2s;
+/* ═══════════════════════════════════════════
+   CURSOR
+═══════════════════════════════════════════ */
+#cur{position:fixed;inset:0;z-index:9999;pointer-events:none}
+#cd{
+  position:absolute;width:8px;height:8px;background:var(--p4);border-radius:50%;
+  transform:translate(-50%,-50%);box-shadow:0 0 12px var(--p3);
+  transition:width .15s,height .15s,background .2s;
 }
-#cur-r{
-  width:28px;height:28px;
-  border:1px solid rgba(168,85,247,0.45);
-  border-radius:50%;
-  position:absolute;
-  transform:translate(-50%,-50%);
-  transition:width .14s,height .14s,border-color .2s;
+#cr{
+  position:absolute;width:36px;height:36px;border:1px solid rgba(168,85,247,.3);
+  border-radius:50%;transform:translate(-50%,-50%);transition:width .13s,height .13s,border-color .2s;
 }
-body.hov #cur-d{width:9px;height:9px;background:#fff}
-body.hov #cur-r{width:44px;height:44px;border-color:var(--purple-neon)}
+body.h #cd{width:12px;height:12px;background:white}
+body.h #cr{width:52px;height:52px;border-color:var(--p3)}
 
-/* ── BG CANVAS ── */
-#bgc{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:0.55}
+/* ═══════════════════════════════════════════
+   CANVAS
+═══════════════════════════════════════════ */
+#bgc{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.45}
 
-/* ── NAV ── */
+/* ═══════════════════════════════════════════
+   NAV
+═══════════════════════════════════════════ */
 nav{
-  position:fixed;top:0;left:0;right:0;z-index:500;
-  padding:18px 52px;
+  position:fixed;top:0;left:0;right:0;z-index:100;
   display:flex;align-items:center;justify-content:space-between;
+  padding:0 48px;height:64px;
   border-bottom:1px solid transparent;
-  transition:background .4s,border-color .4s,backdrop-filter .4s;
+  transition:background .4s,border-color .4s;
 }
-nav.sc{
-  background:rgba(0,0,0,0.88);
-  backdrop-filter:blur(24px);
-  -webkit-backdrop-filter:blur(24px);
-  border-bottom-color:var(--border);
+nav.stuck{
+  background:rgba(0,0,0,.9);
+  backdrop-filter:blur(32px);-webkit-backdrop-filter:blur(32px);
+  border-bottom-color:var(--line);
 }
-.nl{font-family:'Space Mono',monospace;font-size:14px;letter-spacing:.1em;color:var(--purple-neon);text-decoration:none;text-shadow:var(--glow-text)}
-.nm{display:flex;gap:32px;list-style:none}
-.nm a{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color .2s}
-.nm a:hover{color:var(--purple-neon)}
-.nc{
-  font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.15em;text-transform:uppercase;
-  color:var(--purple-bright);border:1px solid var(--border);padding:8px 18px;border-radius:2px;text-decoration:none;
+.nav-logo{
+  font-family:var(--mono);font-size:15px;font-weight:700;
+  letter-spacing:-.01em;color:var(--w);
+  display:flex;align-items:center;gap:8px;
+}
+.nav-logo-dot{
+  width:7px;height:7px;background:var(--p3);border-radius:50%;
+  box-shadow:0 0 10px var(--p3);
+  animation:pulse 2.5s ease infinite;
+}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.6)}}
+.nav-links{display:flex;gap:6px;list-style:none}
+.nav-links a{
+  font-size:13px;font-weight:500;color:var(--w3);padding:6px 14px;border-radius:var(--r);
+  transition:color .2s,background .2s;
+}
+.nav-links a:hover{color:var(--w);background:var(--w5)}
+.nav-discord{
+  display:flex;align-items:center;gap:8px;
+  font-size:13px;font-weight:600;
+  background:rgba(88,101,242,.15);
+  border:1px solid rgba(88,101,242,.3);
+  color:#7289da;padding:7px 16px;border-radius:var(--r);
   transition:all .25s;
 }
-.nc:hover{background:var(--glass);border-color:var(--purple-bright);box-shadow:var(--glow-xs)}
+.nav-discord:hover{background:rgba(88,101,242,.25);border-color:rgba(88,101,242,.5);box-shadow:0 0 20px rgba(88,101,242,.2)}
+.nav-discord svg{width:16px;height:16px;flex-shrink:0}
 
-/* ── SECTIONS ── */
-section{position:relative;z-index:1}
-
-/* ── HERO ── */
+/* ═══════════════════════════════════════════
+   HERO
+═══════════════════════════════════════════ */
 #hero{
-  min-height:100vh;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;
-  text-align:center;padding:130px 24px 90px;overflow:hidden;
+  min-height:100vh;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;text-align:center;padding:120px 24px 80px;
+  position:relative;z-index:1;overflow:hidden;
 }
-.grid-lines{
+
+/* subtle grid */
+.hgrid{
   position:absolute;inset:0;pointer-events:none;
-  background-image:
-    linear-gradient(rgba(138,43,226,0.035) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(138,43,226,0.035) 1px,transparent 1px);
-  background-size:64px 64px;
-}
-/* radial vignette on grid */
-.grid-lines::after{
-  content:'';position:absolute;inset:0;
-  background:radial-gradient(ellipse 80% 70% at 50% 50%,transparent 40%,var(--black) 100%);
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:80px 80px;
+  -webkit-mask-image:radial-gradient(ellipse 70% 70% at 50% 50%,black 20%,transparent 100%);
+  mask-image:radial-gradient(ellipse 70% 70% at 50% 50%,black 20%,transparent 100%);
 }
 
-.hero-eye{
-  width:80px;height:80px;margin-bottom:32px;
+/* big ambient glow behind title */
+.hamb{
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  width:800px;height:400px;pointer-events:none;
+  background:radial-gradient(ellipse,rgba(124,58,237,.18) 0%,transparent 70%);
+}
+
+.hero-kicker{
+  font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.22em;
+  text-transform:uppercase;color:var(--p4);
+  display:inline-flex;align-items:center;gap:8px;
+  border:1px solid var(--line2);background:rgba(124,58,237,.07);
+  padding:6px 16px;border-radius:100px;margin-bottom:40px;
+  animation:up .7s ease both;position:relative;z-index:1;
+}
+.hero-kicker-dot{width:4px;height:4px;background:var(--p4);border-radius:50%;box-shadow:0 0 6px var(--p4)}
+
+.hero-h{
+  font-size:clamp(56px,10vw,140px);font-weight:900;
+  line-height:.94;letter-spacing:-.04em;
   position:relative;z-index:1;
-  animation:fadeUp .7s ease both;
+  animation:up .85s ease .07s both;
 }
-.hero-eye svg{width:100%;height:100%}
-
-.hero-badge{
-  font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.28em;text-transform:uppercase;
-  color:var(--purple-bright);border:1px solid var(--border);padding:5px 14px;border-radius:100px;
-  background:var(--glass);margin-bottom:36px;backdrop-filter:blur(12px);
-  animation:fadeUp .8s ease .05s both;position:relative;z-index:1;
-}
-
-.hero-title{
-  font-size:clamp(58px,11vw,152px);font-weight:900;line-height:.9;letter-spacing:-.04em;
-  background:linear-gradient(140deg,#fff 0%,var(--purple-pale) 30%,var(--purple-neon) 55%,var(--purple) 85%);
+.hero-h-main{
+  display:block;
+  background:linear-gradient(160deg,#fff 0%,var(--p5) 35%,var(--p4) 60%,var(--p2) 100%);
   -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
-  animation:fadeUp .9s ease .1s both;position:relative;z-index:1;
 }
-.glitch{
-  position:absolute;top:0;left:0;right:0;
-  background:linear-gradient(140deg,var(--purple) 0%,var(--purple-neon) 100%);
-  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
-  opacity:0;animation:glitch 8s infinite 3s;
-}
-@keyframes glitch{
-  0%,93%,100%{opacity:0;transform:none;clip-path:none}
-  94%{opacity:.75;transform:translate(-4px,2px);clip-path:polygon(0 15%,100% 15%,100% 35%,0 35%)}
-  95.5%{opacity:.5;transform:translate(4px,-2px);clip-path:polygon(0 55%,100% 55%,100% 78%,0 78%)}
-  97%{opacity:0}
+.hero-h-sub{
+  display:block;font-size:.42em;font-weight:300;letter-spacing:.01em;
+  color:var(--w3);-webkit-text-fill-color:var(--w3);margin-top:8px;
 }
 
-.hero-sub{
-  font-family:'JetBrains Mono',monospace;font-size:clamp(12px,1.6vw,17px);letter-spacing:.28em;
-  text-transform:uppercase;color:var(--muted-bright);margin-top:22px;
-  animation:fadeUp 1s ease .2s both;position:relative;z-index:1;
+.hero-line{
+  width:1px;height:48px;background:linear-gradient(to bottom,transparent,var(--p3),transparent);
+  margin:36px auto;opacity:.6;animation:up .9s ease .15s both;position:relative;z-index:1;
 }
-.hero-sub em{color:var(--purple-neon);font-style:normal}
 
 .hero-desc{
-  max-width:500px;font-size:15px;line-height:1.75;color:rgba(240,232,255,.42);
-  margin-top:22px;animation:fadeUp 1s ease .3s both;position:relative;z-index:1;
-}
-
-.hero-tags{
-  display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:24px;
-  animation:fadeUp 1s ease .35s both;position:relative;z-index:1;
-}
-.htag{
-  font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.15em;text-transform:uppercase;
-  color:var(--purple-bright);border:1px solid var(--border);padding:4px 12px;border-radius:2px;
-  background:rgba(138,43,226,0.05);
+  font-size:clamp(15px,1.8vw,18px);font-weight:400;line-height:1.7;
+  color:var(--w3);max-width:460px;
+  animation:up .9s ease .2s both;position:relative;z-index:1;
 }
 
 .hero-btns{
-  display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-top:44px;
-  animation:fadeUp 1s ease .42s both;position:relative;z-index:1;
+  display:flex;gap:12px;flex-wrap:wrap;justify-content:center;
+  margin-top:44px;animation:up 1s ease .28s both;position:relative;z-index:1;
 }
 
-.btn-p{
-  position:relative;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.15em;
-  text-transform:uppercase;color:#000;font-weight:700;
-  background:linear-gradient(135deg,var(--purple-bright),var(--purple-neon));
-  padding:15px 34px;border-radius:2px;border:none;cursor:none;text-decoration:none;
-  overflow:hidden;box-shadow:var(--glow-md);transition:all .3s;display:inline-flex;align-items:center;gap:8px;
+.btn-primary{
+  position:relative;overflow:hidden;
+  font-size:14px;font-weight:700;letter-spacing:.01em;
+  color:#fff;background:var(--p2);
+  padding:14px 32px;border-radius:var(--r);border:1px solid rgba(168,85,247,.4);
+  cursor:none;display:inline-flex;align-items:center;gap:8px;
+  box-shadow:0 0 0 0 rgba(147,51,234,0);
+  transition:transform .25s,box-shadow .25s,border-color .25s;
 }
-.btn-p::before{content:'';position:absolute;inset:0;background:rgba(255,255,255,.12);opacity:0;transition:opacity .3s}
-.btn-p:hover{transform:translateY(-3px);box-shadow:var(--glow-lg)}
-.btn-p:hover::before{opacity:1}
-.btn-p span{position:relative;z-index:1}
-
-.btn-g{
-  font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.15em;text-transform:uppercase;
-  color:var(--purple-neon);border:1px solid var(--border);padding:15px 34px;border-radius:2px;
-  text-decoration:none;background:var(--glass);backdrop-filter:blur(10px);transition:all .3s;
-}
-.btn-g:hover{border-color:var(--purple-bright);box-shadow:var(--glow-xs);background:rgba(138,43,226,.1)}
-
-.hero-scroll{
-  position:absolute;bottom:32px;display:flex;flex-direction:column;align-items:center;gap:7px;
-  font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.22em;text-transform:uppercase;
-  color:var(--muted);animation:fadeUp 1s ease .9s both;z-index:1;
-}
-.sline{width:1px;height:36px;background:linear-gradient(to bottom,var(--purple),transparent);animation:spulse 2.2s ease infinite}
-@keyframes spulse{0%,100%{opacity:.25}50%{opacity:1}}
-
-/* ── MARQUEE ── */
-#marquee-bar{
-  border-top:1px solid var(--border);border-bottom:1px solid var(--border);
-  padding:16px 0;overflow:hidden;background:rgba(138,43,226,.025);position:relative;z-index:1;
-}
-.mtrack{display:flex;gap:56px;animation:mq 24s linear infinite;white-space:nowrap}
-.mitem{display:flex;align-items:center;gap:12px;flex-shrink:0}
-.mitem span{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase}
-.mv{color:var(--purple-neon);font-weight:500}
-.ml{color:var(--muted)}
-.mdot{width:3px;height:3px;background:var(--purple);border-radius:50%;box-shadow:var(--glow-xs);flex-shrink:0}
-@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-
-/* ── SECTION COMMON ── */
-.slabel{
-  font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.3em;text-transform:uppercase;
-  color:var(--purple-bright);margin-bottom:14px;display:flex;align-items:center;gap:10px;
-}
-.slabel::before{content:'';display:block;width:20px;height:1px;background:var(--purple);box-shadow:var(--glow-xs)}
-.stitle{font-size:clamp(34px,5vw,68px);font-weight:900;letter-spacing:-.035em;line-height:.98}
-
-/* ── DOWNLOADS ── */
-#downloads{padding:130px 52px;max-width:1340px;margin:0 auto}
-.dhead{margin-bottom:72px}
-.dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:18px}
-
-.card{
-  position:relative;background:var(--surface);border:1px solid var(--border);
-  border-radius:3px;padding:34px;overflow:hidden;
-  transition:transform .4s cubic-bezier(.16,1,.3,1),border-color .4s,box-shadow .4s;
-  cursor:none;
-}
-.card::before{
-  content:'';position:absolute;top:0;left:0;right:0;height:1px;
-  background:linear-gradient(90deg,transparent,var(--purple-bright),transparent);
-  opacity:0;transition:opacity .4s;
-}
-.card::after{
-  content:'';position:absolute;top:-60px;right:-60px;width:180px;height:180px;
-  background:radial-gradient(circle,rgba(138,43,226,.1) 0%,transparent 70%);
-  opacity:0;transition:opacity .4s;
-}
-.card:hover{border-color:var(--border-bright);transform:translateY(-5px);box-shadow:var(--glow-md)}
-.card:hover::before,.card:hover::after{opacity:1}
-
-.cicon{
-  width:48px;height:48px;border:1px solid var(--border);border-radius:3px;
-  display:flex;align-items:center;justify-content:center;margin-bottom:22px;
-  background:var(--glass);position:relative;z-index:1;transition:all .4s;
-}
-.card:hover .cicon{border-color:var(--purple-bright);box-shadow:var(--glow-xs)}
-.cicon svg{width:22px;height:22px}
-.ctag{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:var(--purple-bright);margin-bottom:10px;position:relative;z-index:1}
-.ctitle{font-size:20px;font-weight:800;letter-spacing:-.025em;margin-bottom:10px;position:relative;z-index:1}
-.cdesc{font-size:13px;line-height:1.72;color:rgba(240,232,255,.4);margin-bottom:24px;position:relative;z-index:1}
-
-.cbadges{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:24px;position:relative;z-index:1}
-.cbadge{
-  font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.12em;text-transform:uppercase;
-  color:var(--green);border:1px solid rgba(34,197,94,.25);padding:3px 9px;border-radius:100px;
-  background:rgba(34,197,94,.06);
-}
-
-.cbtn{
-  font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.15em;text-transform:uppercase;
-  color:var(--purple-neon);text-decoration:none;display:inline-flex;align-items:center;gap:7px;
-  transition:all .25s;position:relative;z-index:1;
-}
-.cbtn svg{transition:transform .25s}
-.cbtn:hover{color:#fff}
-.cbtn:hover svg{transform:translateX(4px)}
-.cnum{
-  position:absolute;bottom:20px;right:24px;
-  font-family:'Space Mono',monospace;font-size:56px;font-weight:700;
-  color:rgba(138,43,226,.05);line-height:1;pointer-events:none;
-}
-
-/* ── FUD BANNER ── */
-#fud-banner{
-  max-width:1340px;margin:0 auto;padding:0 52px 100px;
-  position:relative;z-index:1;
-}
-.fud-inner{
-  border:1px solid var(--border);border-radius:3px;overflow:hidden;
-  background:linear-gradient(135deg,var(--surface) 0%,rgba(138,43,226,.06) 100%);
-  padding:60px 64px;
-  display:grid;grid-template-columns:1fr auto;gap:48px;align-items:center;
-  position:relative;
-}
-.fud-inner::before{
-  content:'';position:absolute;top:0;left:0;right:0;height:1px;
-  background:linear-gradient(90deg,transparent,var(--purple),transparent);
-}
-.fud-glow{
-  position:absolute;top:50%;left:30%;transform:translate(-50%,-50%);
-  width:400px;height:200px;
-  background:radial-gradient(ellipse,rgba(138,43,226,.12) 0%,transparent 70%);
-  pointer-events:none;
-}
-.fud-title{font-size:clamp(28px,3.5vw,48px);font-weight:900;letter-spacing:-.03em;line-height:1;margin-bottom:12px;position:relative;z-index:1}
-.fud-title span{
-  background:linear-gradient(135deg,var(--purple-neon),#fff);
-  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
-  text-shadow:none;
-}
-.fud-sub{font-size:14px;line-height:1.7;color:rgba(240,232,255,.45);max-width:500px;position:relative;z-index:1}
-.fud-stats{display:flex;flex-direction:column;gap:16px;position:relative;z-index:1;flex-shrink:0}
-.fud-stat{text-align:right}
-.fud-stat-num{
-  font-family:'Space Mono',monospace;font-size:32px;font-weight:700;color:var(--purple-neon);
-  line-height:1;text-shadow:var(--glow-md);letter-spacing:-.03em;
-}
-.fud-stat-lbl{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-top:4px}
-
-/* ── FEATURES ── */
-#features{
-  padding:130px 52px;
-  background:linear-gradient(180deg,transparent 0%,rgba(138,43,226,.04) 50%,transparent 100%);
-}
-.finner{max-width:1340px;margin:0 auto}
-.fhead{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:end;margin-bottom:72px}
-.fdesc{font-size:15px;line-height:1.82;color:rgba(240,232,255,.42);padding-top:16px}
-.fgrid{
-  display:grid;grid-template-columns:repeat(3,1fr);
-  gap:1px;background:var(--border);border:1px solid var(--border);border-radius:3px;overflow:hidden;
-}
-.fi{
-  background:var(--surface);padding:38px 32px;
-  transition:all .4s;cursor:none;position:relative;overflow:hidden;
-}
-.fi::after{
+.btn-primary::after{
   content:'';position:absolute;inset:0;
-  background:linear-gradient(135deg,rgba(138,43,226,.07) 0%,transparent 55%);
-  opacity:0;transition:opacity .4s;
+  background:linear-gradient(135deg,rgba(255,255,255,.12),transparent);
+  opacity:0;transition:opacity .25s;
 }
-.fi:hover{background:rgba(138,43,226,.05)}
-.fi:hover::after{opacity:1}
-.fi-num{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.15em;color:var(--purple);margin-bottom:18px;position:relative;z-index:1}
-.fi-icon{width:36px;height:36px;color:var(--purple-bright);margin-bottom:18px;position:relative;z-index:1;transition:all .4s}
-.fi:hover .fi-icon{color:var(--purple-neon);filter:drop-shadow(0 0 8px rgba(168,85,247,.55))}
-.fi-name{font-size:17px;font-weight:800;letter-spacing:-.02em;margin-bottom:10px;position:relative;z-index:1}
-.fi-text{font-size:12px;line-height:1.72;color:rgba(240,232,255,.38);position:relative;z-index:1}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 32px rgba(147,51,234,.35),0 0 0 1px rgba(168,85,247,.5);border-color:rgba(168,85,247,.6)}
+.btn-primary:hover::after{opacity:1}
 
-/* ── COMMUNITY ── */
-#community{padding:130px 52px;max-width:1340px;margin:0 auto}
-.com-inner{
-  border:1px solid var(--border);border-radius:3px;overflow:hidden;position:relative;
+.btn-sec{
+  font-size:14px;font-weight:500;color:var(--w3);
+  border:1px solid var(--line);padding:14px 28px;border-radius:var(--r);
+  background:var(--w5);cursor:none;
+  transition:all .25s;
 }
-.com-glow{
-  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
-  width:700px;height:350px;
-  background:radial-gradient(ellipse,rgba(138,43,226,.13) 0%,transparent 70%);
-  pointer-events:none;
+.btn-sec:hover{color:var(--w);border-color:var(--line2);background:rgba(124,58,237,.1)}
+
+/* scroll indicator */
+.hero-scroll{
+  position:absolute;bottom:32px;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:6px;
+  font-family:var(--mono);font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--w4);
+  animation:up 1s ease .7s both;z-index:1;
 }
-.com-top-line{
-  position:absolute;top:0;left:0;right:0;height:1px;
-  background:linear-gradient(90deg,transparent,var(--purple),transparent);
+.scroll-bar{width:1px;height:32px;background:linear-gradient(to bottom,var(--p3),transparent);animation:sbr 2s ease infinite}
+@keyframes sbr{0%,100%{opacity:.2;transform:scaleY(.7)}50%{opacity:.8;transform:scaleY(1)}}
+
+/* ═══════════════════════════════════════════
+   TICKER
+═══════════════════════════════════════════ */
+.ticker{
+  position:relative;z-index:1;overflow:hidden;
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  background:rgba(124,58,237,.03);padding:14px 0;
 }
-.com-content{
-  position:relative;z-index:1;padding:80px;
-  display:grid;grid-template-columns:1fr 1.4fr;gap:80px;align-items:center;
+.ticker-track{
+  display:flex;gap:48px;white-space:nowrap;
+  animation:tick 20s linear infinite;
 }
-.live-b{display:inline-flex;align-items:center;gap:8px;font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--green);margin-bottom:18px}
-.ldot{width:5px;height:5px;background:var(--green);border-radius:50%;animation:lp 2s ease infinite;box-shadow:0 0 8px var(--green)}
-@keyframes lp{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.65)}}
-.com-num{font-family:'Space Mono',monospace;font-size:clamp(48px,6.5vw,86px);font-weight:700;color:var(--purple-neon);line-height:1;text-shadow:var(--glow-md);letter-spacing:-.04em}
-.com-numlbl{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-top:10px}
-.com-title{font-size:clamp(28px,3.8vw,50px);font-weight:900;letter-spacing:-.03em;line-height:1.04;margin-bottom:18px}
-.com-desc{font-size:14px;line-height:1.82;color:rgba(240,232,255,.42);margin-bottom:32px}
-.discord-btn{
+.ti{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.ti-val{font-family:var(--mono);font-size:11px;font-weight:700;color:var(--p4);letter-spacing:.05em}
+.ti-lbl{font-size:11px;font-weight:500;color:var(--w4);letter-spacing:.08em;text-transform:uppercase}
+.ti-sep{width:3px;height:3px;background:var(--p);border-radius:50%;opacity:.6;flex-shrink:0}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ═══════════════════════════════════════════
+   SECTION WRAPPER
+═══════════════════════════════════════════ */
+.wrap{max-width:1200px;margin:0 auto;padding:0 48px;position:relative;z-index:1}
+
+/* ═══════════════════════════════════════════
+   PRODUCTS
+═══════════════════════════════════════════ */
+#products{padding:120px 0}
+.sec-head{margin-bottom:64px}
+.sec-label{
+  font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.25em;
+  text-transform:uppercase;color:var(--p4);margin-bottom:12px;
+  display:flex;align-items:center;gap:8px;
+}
+.sec-label::before{content:'';width:16px;height:1px;background:var(--p3)}
+.sec-title{font-size:clamp(32px,4.5vw,56px);font-weight:800;letter-spacing:-.035em;line-height:1.02}
+.sec-title span{color:var(--w3);font-weight:300}
+
+/* product grid: 5 cols desktop */
+.pgrid{
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  gap:1px;
+  background:var(--line);
+  border:1px solid var(--line);
+  border-radius:var(--r2);
+  overflow:hidden;
+}
+
+.pcard{
+  background:var(--bg1);padding:32px 24px 28px;
+  display:flex;flex-direction:column;
+  transition:background .3s;cursor:none;
+  position:relative;overflow:hidden;
+}
+.pcard::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,var(--p),var(--p4));
+  transform:scaleX(0);transform-origin:left;transition:transform .4s cubic-bezier(.16,1,.3,1);
+}
+.pcard:hover{background:var(--bg2)}
+.pcard:hover::before{transform:scaleX(1)}
+
+.pcard-game{
+  font-family:var(--mono);font-size:9px;font-weight:700;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--p4);margin-bottom:20px;
+  display:inline-flex;align-items:center;gap:6px;
+}
+.pgame-dot{width:4px;height:4px;border-radius:50%;background:var(--p4);box-shadow:0 0 6px var(--p4)}
+
+.pcard-icon{
+  width:44px;height:44px;border-radius:var(--r);background:rgba(124,58,237,.1);
+  border:1px solid var(--line2);display:flex;align-items:center;justify-content:center;
+  margin-bottom:20px;transition:all .3s;flex-shrink:0;
+}
+.pcard:hover .pcard-icon{background:rgba(124,58,237,.18);border-color:var(--line2);box-shadow:0 0 16px rgba(124,58,237,.2)}
+.pcard-icon svg{width:20px;height:20px;color:var(--p3)}
+
+.pcard-name{font-size:18px;font-weight:800;letter-spacing:-.025em;margin-bottom:8px;line-height:1.1}
+.pcard-desc{font-size:13px;font-weight:400;line-height:1.65;color:var(--w3);flex:1;margin-bottom:24px}
+
+.pcard-tag{
+  display:inline-flex;align-items:center;gap:5px;
+  font-family:var(--mono);font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+  color:#22c55e;background:rgba(34,197,94,.08);border:1px solid rgba(34,197,94,.18);
+  padding:3px 8px;border-radius:100px;margin-bottom:20px;width:fit-content;
+}
+.pcard-tag-dot{width:3px;height:3px;border-radius:50%;background:#22c55e}
+
+.pcard-dl{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:10px 14px;border-radius:var(--r);border:1px solid var(--line);
+  background:var(--w5);cursor:none;font-size:13px;font-weight:600;
+  transition:all .3s;margin-top:auto;
+}
+.pcard:hover .pcard-dl{border-color:var(--line2);background:rgba(124,58,237,.1);color:var(--p4)}
+.pcard-dl svg{width:14px;height:14px;transition:transform .25s}
+.pcard:hover .pcard-dl svg{transform:translate(3px,-3px)}
+
+/* ═══════════════════════════════════════════
+   FEATURES (clean icon row)
+═══════════════════════════════════════════ */
+#features{
+  padding:0 0 120px;position:relative;z-index:1;
+}
+.features-band{
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  background:rgba(124,58,237,.025);
+}
+.features-row{
+  max-width:1200px;margin:0 auto;padding:0 48px;
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:0;
+}
+.feat{
+  padding:48px 36px;border-right:1px solid var(--line);
+  transition:background .3s;cursor:none;
+}
+.feat:last-child{border-right:none}
+.feat:hover{background:rgba(124,58,237,.04)}
+.feat-icon{
+  width:40px;height:40px;margin-bottom:20px;color:var(--p3);
+  transition:color .3s,filter .3s;
+}
+.feat:hover .feat-icon{color:var(--p4);filter:drop-shadow(0 0 8px rgba(192,132,252,.5))}
+.feat-name{font-size:16px;font-weight:700;letter-spacing:-.02em;margin-bottom:8px}
+.feat-text{font-size:13px;font-weight:400;line-height:1.65;color:var(--w3)}
+
+/* ═══════════════════════════════════════════
+   COMMUNITY
+═══════════════════════════════════════════ */
+#community{padding:0 0 120px;position:relative;z-index:1}
+.com-box{
+  border:1px solid var(--line);border-radius:var(--r2);overflow:hidden;
+  position:relative;background:var(--bg1);
+}
+.com-noise{
+  position:absolute;inset:0;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  opacity:.4;
+}
+.com-gradient{
+  position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse 60% 80% at 20% 50%,rgba(124,58,237,.12) 0%,transparent 70%);
+}
+.com-top{position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--p3),transparent)}
+.com-inner{position:relative;z-index:1;padding:80px;display:grid;grid-template-columns:auto 1fr;gap:100px;align-items:center}
+
+.com-stat-wrap{display:flex;flex-direction:column;gap:4px}
+.com-live{
+  display:flex;align-items:center;gap:6px;margin-bottom:12px;
+  font-family:var(--mono);font-size:9px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#22c55e;
+}
+.ldot{width:5px;height:5px;background:#22c55e;border-radius:50%;box-shadow:0 0 8px #22c55e;animation:lp 2s ease infinite}
+@keyframes lp{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.55)}}
+.com-number{
+  font-family:var(--mono);font-size:clamp(56px,6vw,80px);font-weight:700;
+  color:var(--w);letter-spacing:-.05em;line-height:1;
+  text-shadow:0 0 40px rgba(192,132,252,.25);
+}
+.com-numlbl{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--w4);margin-top:8px}
+
+.com-right{}
+.com-title{font-size:clamp(30px,3.5vw,48px);font-weight:800;letter-spacing:-.035em;line-height:1.05;margin-bottom:16px}
+.com-desc{font-size:15px;font-weight:400;line-height:1.75;color:var(--w3);margin-bottom:36px;max-width:420px}
+
+.discord-big{
   display:inline-flex;align-items:center;gap:12px;
-  font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;
-  color:#fff;text-decoration:none;
+  font-size:15px;font-weight:700;
   background:linear-gradient(135deg,#5865F2,#7289DA);
-  padding:16px 28px;border-radius:3px;
-  box-shadow:0 0 28px rgba(88,101,242,.4),0 0 56px rgba(88,101,242,.18);
-  transition:all .3s;
+  color:#fff;padding:16px 28px;border-radius:var(--r);
+  box-shadow:0 0 0 0 rgba(88,101,242,0);
+  transition:transform .25s,box-shadow .25s;cursor:none;
 }
-.discord-btn:hover{transform:translateY(-2px);box-shadow:0 0 40px rgba(88,101,242,.55),0 0 80px rgba(88,101,242,.25)}
-.discord-btn svg{width:20px;height:20px;flex-shrink:0}
-.com-perks{display:flex;flex-direction:column;gap:10px;margin-top:22px}
-.perk{display:flex;align-items:center;gap:10px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.08em;color:var(--muted-bright)}
-.perk-dot{width:4px;height:4px;background:var(--purple);border-radius:50%;box-shadow:var(--glow-xs);flex-shrink:0}
+.discord-big:hover{transform:translateY(-2px);box-shadow:0 8px 40px rgba(88,101,242,.35)}
+.discord-big svg{width:20px;height:20px;flex-shrink:0}
 
-/* ── FOOTER ── */
+.com-perks{
+  display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:24px;
+}
+.cp{
+  display:flex;align-items:center;gap:8px;
+  font-size:13px;font-weight:500;color:var(--w3);
+}
+.cp-check{
+  width:18px;height:18px;border-radius:50%;background:rgba(124,58,237,.15);
+  border:1px solid var(--line2);display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.cp-check svg{width:10px;height:10px;color:var(--p4)}
+
+/* ═══════════════════════════════════════════
+   FOOTER
+═══════════════════════════════════════════ */
 footer{
-  border-top:1px solid var(--border);padding:56px 52px 32px;
-  max-width:1340px;margin:0 auto;position:relative;z-index:1;
+  border-top:1px solid var(--line);
+  padding:56px 48px 36px;
+  max-width:1200px;margin:0 auto;position:relative;z-index:1;
 }
-.ft{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:44px;flex-wrap:wrap;gap:36px}
-.fb-brand{font-family:'Space Mono',monospace;font-size:18px;color:var(--purple-neon);text-shadow:var(--glow-text);margin-bottom:10px}
-.fb-tag{font-size:12px;color:var(--muted);max-width:220px;line-height:1.65}
-.flcol h4{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.28em;text-transform:uppercase;color:var(--purple-bright);margin-bottom:18px}
-.flcol ul{list-style:none;display:flex;flex-direction:column;gap:9px}
-.flcol a{font-size:12px;color:var(--muted);text-decoration:none;transition:color .2s}
-.flcol a:hover{color:var(--white)}
-.fb{
-  display:flex;justify-content:space-between;align-items:center;
-  padding-top:28px;border-top:1px solid var(--border);flex-wrap:wrap;gap:14px;
+.ft{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:48px;flex-wrap:wrap;gap:40px}
+.f-brand{font-family:var(--mono);font-size:16px;font-weight:700;color:var(--w);margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.f-brand-dot{width:6px;height:6px;background:var(--p3);border-radius:50%;box-shadow:0 0 8px var(--p3)}
+.f-tagline{font-size:13px;color:var(--w4);max-width:200px;line-height:1.6}
+.fcol h4{font-family:var(--mono);font-size:9px;font-weight:700;letter-spacing:.25em;text-transform:uppercase;color:var(--p4);margin-bottom:16px}
+.fcol ul{list-style:none;display:flex;flex-direction:column;gap:8px}
+.fcol a{font-size:13px;font-weight:500;color:var(--w4);transition:color .2s}
+.fcol a:hover{color:var(--w)}
+.fb{display:flex;justify-content:space-between;align-items:center;padding-top:28px;border-top:1px solid var(--line);flex-wrap:wrap;gap:12px}
+.fc{font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:var(--w4)}
+.f-disc{
+  display:flex;align-items:center;gap:8px;font-size:12px;font-weight:600;color:#7289da;
+  border:1px solid rgba(88,101,242,.25);padding:7px 14px;border-radius:var(--r);
+  background:rgba(88,101,242,.07);transition:all .25s;
 }
-.fc{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.1em;color:var(--muted)}
-.fsoc{display:flex;gap:10px}
-.sl{
-  width:32px;height:32px;border:1px solid var(--border);border-radius:2px;
-  display:flex;align-items:center;justify-content:center;color:var(--muted);text-decoration:none;transition:all .25s;
-}
-.sl:hover{border-color:var(--purple);color:var(--purple-neon);box-shadow:var(--glow-xs)}
-.sl svg{width:13px;height:13px}
+.f-disc:hover{background:rgba(88,101,242,.15);border-color:rgba(88,101,242,.4)}
+.f-disc svg{width:14px;height:14px}
 
-/* ── ANIMATIONS ── */
-@keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
-.reveal{opacity:0;transform:translateY(28px);transition:opacity .72s cubic-bezier(.16,1,.3,1),transform .72s cubic-bezier(.16,1,.3,1)}
-.reveal.vis{opacity:1;transform:none}
-.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}.d4{transition-delay:.4s}
+/* ═══════════════════════════════════════════
+   MODAL (download overlay)
+═══════════════════════════════════════════ */
+.modal-bg{
+  position:fixed;inset:0;z-index:2000;
+  background:rgba(0,0,0,.8);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  display:flex;align-items:center;justify-content:center;padding:24px;
+  opacity:0;pointer-events:none;transition:opacity .3s;
+}
+.modal-bg.open{opacity:1;pointer-events:all}
+.modal{
+  background:var(--bg2);border:1px solid var(--line2);border-radius:12px;
+  max-width:520px;width:100%;position:relative;overflow:hidden;
+  transform:translateY(20px) scale(.97);transition:transform .35s cubic-bezier(.16,1,.3,1);
+}
+.modal-bg.open .modal{transform:translateY(0) scale(1)}
+.modal-top-line{height:1px;background:linear-gradient(90deg,transparent,var(--p3),transparent)}
+.modal-body{padding:40px}
+.modal-close{
+  position:absolute;top:16px;right:16px;width:32px;height:32px;
+  border-radius:50%;background:var(--w5);border:1px solid var(--line);
+  display:flex;align-items:center;justify-content:center;cursor:none;
+  color:var(--w3);transition:all .2s;
+}
+.modal-close:hover{background:rgba(255,255,255,.1);color:var(--w)}
+.modal-close svg{width:14px;height:14px}
+.modal-kicker{
+  font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--p4);margin-bottom:12px;display:flex;align-items:center;gap:6px;
+}
+.modal-kicker-dot{width:4px;height:4px;border-radius:50%;background:var(--p4)}
+.modal-title{font-size:28px;font-weight:800;letter-spacing:-.03em;margin-bottom:8px}
+.modal-product{font-size:14px;color:var(--w3);margin-bottom:28px;font-weight:400;line-height:1.6}
+.modal-tag{
+  display:inline-flex;align-items:center;gap:5px;
+  font-family:var(--mono);font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+  color:#22c55e;background:rgba(34,197,94,.08);border:1px solid rgba(34,197,94,.2);
+  padding:4px 10px;border-radius:100px;margin-bottom:28px;
+}
+.modal-links{display:flex;flex-direction:column;gap:10px}
+.modal-link{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:14px 18px;border-radius:var(--r);border:1px solid var(--line);
+  background:var(--bg1);cursor:none;
+  transition:all .25s;
+}
+.modal-link:hover{border-color:var(--line2);background:rgba(124,58,237,.08)}
+.ml-left{display:flex;align-items:center;gap:12px}
+.ml-icon{
+  width:36px;height:36px;border-radius:var(--r);background:rgba(124,58,237,.1);
+  border:1px solid var(--line2);display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.ml-icon svg{width:16px;height:16px;color:var(--p3)}
+.ml-name{font-size:14px;font-weight:600;letter-spacing:-.01em}
+.ml-sub{font-size:11px;color:var(--w3);margin-top:1px;font-family:var(--mono)}
+.ml-arrow{width:18px;height:18px;color:var(--w3);transition:transform .2s,color .2s}
+.modal-link:hover .ml-arrow{transform:translate(3px,-3px);color:var(--p4)}
+.modal-note{font-family:var(--mono);font-size:10px;color:var(--w4);margin-top:20px;letter-spacing:.05em;text-align:center}
 
-/* ── RESPONSIVE ── */
-@media(max-width:960px){
-  nav{padding:16px 22px}
-  .nm{display:none}
-  #downloads,#community,#fud-banner{padding-left:22px;padding-right:22px}
-  #features{padding:100px 22px}
-  .fhead{grid-template-columns:1fr;gap:20px}
-  .fgrid{grid-template-columns:1fr 1fr}
-  .com-content{grid-template-columns:1fr;padding:44px;gap:44px}
-  .fud-inner{grid-template-columns:1fr;padding:40px 32px;gap:32px}
-  .fud-stats{flex-direction:row;gap:28px}
-  .fud-stat{text-align:left}
+/* ═══════════════════════════════════════════
+   ANIMATIONS + REVEALS
+═══════════════════════════════════════════ */
+@keyframes up{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .65s cubic-bezier(.16,1,.3,1),transform .65s cubic-bezier(.16,1,.3,1)}
+.rv.on{opacity:1;transform:none}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}.d4{transition-delay:.32s}
+
+/* ═══════════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════════ */
+@media(max-width:1100px){
+  .pgrid{grid-template-columns:repeat(3,1fr)}
+  .features-row{grid-template-columns:repeat(2,1fr)}
+  .feat:nth-child(2){border-right:none}
+  .feat:nth-child(3){border-top:1px solid var(--line)}
+  .feat:nth-child(4){border-top:1px solid var(--line)}
+}
+@media(max-width:900px){
+  nav{padding:0 22px}
+  .nav-links{display:none}
+  .wrap{padding:0 22px}
   footer{padding:44px 22px 28px}
   .ft{flex-direction:column;gap:28px}
+  .com-inner{grid-template-columns:1fr;padding:44px;gap:44px}
+  #products{padding:80px 0}
+  #features{padding:0 0 80px}
+  #community{padding:0 0 80px}
 }
-@media(max-width:600px){
-  .fgrid{grid-template-columns:1fr}
-  .dgrid{grid-template-columns:1fr}
+@media(max-width:700px){
+  .pgrid{grid-template-columns:repeat(2,1fr)}
+  .features-row{grid-template-columns:1fr}
+  .feat{border-right:none;border-top:1px solid var(--line)}
+  .feat:first-child{border-top:none}
   .hero-btns{flex-direction:column;align-items:center}
-  .btn-p,.btn-g{width:100%;max-width:260px;text-align:center;justify-content:center}
-  .com-content{padding:28px 22px}
+  .btn-primary,.btn-sec{width:100%;max-width:280px;justify-content:center}
+  .com-perks{grid-template-columns:1fr}
+}
+@media(max-width:480px){
+  .pgrid{grid-template-columns:1fr}
 }
 </style>
 </head>
 <body>
 
-<!-- CURSOR -->
-<div id="cur"><div id="cur-d"></div><div id="cur-r"></div></div>
+<!-- Cursor -->
+<div id="cur"><div id="cd"></div><div id="cr"></div></div>
 
-<!-- PARTICLE BG -->
+<!-- Canvas particles -->
 <canvas id="bgc"></canvas>
 
-<!-- NAV -->
+<!-- ══════════ NAV ══════════ -->
 <nav id="nav">
-  <a href="#" class="nl">Unknown.xyz</a>
-  <ul class="nm">
-    <li><a href="#downloads">Downloads</a></li>
+  <a href="#" class="nav-logo">
+    <span class="nav-logo-dot"></span>
+    Unknown.xyz
+  </a>
+  <ul class="nav-links">
+    <li><a href="#products">Products</a></li>
     <li><a href="#features">Features</a></li>
     <li><a href="#community">Community</a></li>
   </ul>
-  <a href="#community" class="nc">Join Discord</a>
+  <a href="https://discord.gg/unknown" class="nav-discord">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057c.002.022.015.043.033.053a19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03z"/></svg>
+    Discord
+  </a>
 </nav>
 
-<!-- HERO -->
+<!-- ══════════ HERO ══════════ -->
 <section id="hero">
-  <div class="grid-lines"></div>
+  <div class="hgrid"></div>
+  <div class="hamb"></div>
 
-  <!-- animated eye/logo icon -->
-  <div class="hero-eye" aria-hidden="true">
-    <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <circle cx="40" cy="40" r="38" stroke="rgba(138,43,226,0.3)" stroke-width="1"/>
-      <circle cx="40" cy="40" r="30" stroke="rgba(168,85,247,0.2)" stroke-width="1" stroke-dasharray="4 4">
-        <animateTransform attributeName="transform" type="rotate" from="0 40 40" to="360 40 40" dur="18s" repeatCount="indefinite"/>
-      </circle>
-      <ellipse cx="40" cy="40" rx="28" ry="14" stroke="rgba(192,132,252,0.5)" stroke-width="1.2"/>
-      <circle cx="40" cy="40" r="8" fill="rgba(168,85,247,0.15)" stroke="var(--purple-neon)" stroke-width="1.2"/>
-      <circle cx="40" cy="40" r="3" fill="var(--purple-neon)">
-        <animate attributeName="opacity" values="1;0.4;1" dur="2.5s" repeatCount="indefinite"/>
-      </circle>
-      <circle cx="40" cy="40" r="18" stroke="rgba(138,43,226,0.18)" stroke-width="1" stroke-dasharray="2 6">
-        <animateTransform attributeName="transform" type="rotate" from="360 40 40" to="0 40 40" dur="12s" repeatCount="indefinite"/>
-      </circle>
-    </svg>
+  <div class="hero-kicker">
+    <span class="hero-kicker-dot"></span>
+    Fully Undetected · Zero Traces · Free
   </div>
 
-  <div class="hero-badge">// Est. 2024 — Underground Tech Division</div>
-
-  <h1 class="hero-title">
-    Unknown.xyz
-    <span class="glitch" aria-hidden="true">Unknown.xyz</span>
+  <h1 class="hero-h">
+    <span class="hero-h-main">Unknown.xyz</span>
+    <span class="hero-h-sub">The Unknown Starts Here</span>
   </h1>
 
-  <p class="hero-sub"><em>—</em>&nbsp;The Unknown Starts Here&nbsp;<em>—</em></p>
-  <p class="hero-desc">Elite-grade tools built in the shadows. Deployed by thousands. Traced by none.</p>
+  <div class="hero-line"></div>
 
-  <div class="hero-tags">
-    <span class="htag">Fully Undetected</span>
-    <span class="htag">Zero Logs</span>
-    <span class="htag">Open Source</span>
-    <span class="htag">Free Forever</span>
-    <span class="htag">Instant Deploy</span>
-  </div>
+  <p class="hero-desc">
+    Elite tools built in the dark. Trusted by thousands of players. Detected by none.
+  </p>
 
   <div class="hero-btns">
-    <a href="#downloads" class="btn-p"><span>⬇ Download Free Tools</span></a>
-    <a href="#community" class="btn-g">Join the Community</a>
+    <a href="#products" class="btn-primary">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      Download Tools
+    </a>
+    <a href="#community" class="btn-sec">Join Community</a>
   </div>
 
-  <div class="hero-scroll"><div class="sline"></div>Scroll</div>
+  <div class="hero-scroll"><div class="scroll-bar"></div>Scroll</div>
 </section>
 
-<!-- MARQUEE -->
-<div id="marquee-bar">
-  <div class="mtrack" id="mtrack">
-    <div class="mitem"><span class="mv">FUD</span><span class="ml">Fully Undetected</span></div>
-    <div class="mdot"></div>
-    <div class="mitem"><span class="mv">14,800+</span><span class="ml">Active Users</span></div>
-    <div class="mdot"></div>
-    <div class="mitem"><span class="mv">Zero</span><span class="ml">Detection Rate</span></div>
-    <div class="mdot"></div>
-    <div class="mitem"><span class="mv">47</span><span class="ml">Free Tools</span></div>
-    <div class="mdot"></div>
-    <div class="mitem"><span class="mv">v4.1.0</span><span class="ml">Latest Build</span></div>
-    <div class="mdot"></div>
-    <div class="mitem"><span class="mv">24/7</span><span class="ml">Underground Access</span></div>
-    <div class="mdot"></div>
-    <div class="mitem"><span class="mv">0 Logs</span><span class="ml">No Telemetry</span></div>
-    <div class="mdot"></div>
-    <div class="mitem"><span class="mv">AV Bypass</span><span class="ml">All Major Engines</span></div>
-    <div class="mdot"></div>
-    <!-- duplicate for seamless -->
-    <div class="mitem"><span class="mv">FUD</span><span class="ml">Fully Undetected</span></div>
-    <div class="mdot"></div>
-    <div class="mitem"><span class="mv">14,800+</span><span class="ml">Active Users</span></div>
-    <div class="mdot"></div>
-    <div class="mitem"><span class="mv">Zero</span><span class="ml">Detection Rate</span></div>
-    <div class="mdot"></div>
-    <div class="mitem"><span class="mv">47</span><span class="ml">Free Tools</span></div>
-    <div class="mdot"></div>
-    <div class="mitem"><span class="mv">v4.1.0</span><span class="ml">Latest Build</span></div>
-    <div class="mdot"></div>
-    <div class="mitem"><span class="mv">24/7</span><span class="ml">Underground Access</span></div>
-    <div class="mdot"></div>
-    <div class="mitem"><span class="mv">0 Logs</span><span class="ml">No Telemetry</span></div>
-    <div class="mdot"></div>
-    <div class="mitem"><span class="mv">AV Bypass</span><span class="ml">All Major Engines</span></div>
-    <div class="mdot"></div>
+<!-- ══════════ TICKER ══════════ -->
+<div class="ticker">
+  <div class="ticker-track">
+    <div class="ti"><span class="ti-val">FUD</span><span class="ti-lbl">Fully Undetected</span></div>
+    <div class="ti-sep"></div>
+    <div class="ti"><span class="ti-val">14,800+</span><span class="ti-lbl">Active Users</span></div>
+    <div class="ti-sep"></div>
+    <div class="ti"><span class="ti-val">0%</span><span class="ti-lbl">Detection Rate</span></div>
+    <div class="ti-sep"></div>
+    <div class="ti"><span class="ti-val">Daily</span><span class="ti-lbl">Updates</span></div>
+    <div class="ti-sep"></div>
+    <div class="ti"><span class="ti-val">Free</span><span class="ti-lbl">Forever</span></div>
+    <div class="ti-sep"></div>
+    <div class="ti"><span class="ti-val">Zero</span><span class="ti-lbl">Logs</span></div>
+    <div class="ti-sep"></div>
+    <!-- dupe -->
+    <div class="ti"><span class="ti-val">FUD</span><span class="ti-lbl">Fully Undetected</span></div>
+    <div class="ti-sep"></div>
+    <div class="ti"><span class="ti-val">14,800+</span><span class="ti-lbl">Active Users</span></div>
+    <div class="ti-sep"></div>
+    <div class="ti"><span class="ti-val">0%</span><span class="ti-lbl">Detection Rate</span></div>
+    <div class="ti-sep"></div>
+    <div class="ti"><span class="ti-val">Daily</span><span class="ti-lbl">Updates</span></div>
+    <div class="ti-sep"></div>
+    <div class="ti"><span class="ti-val">Free</span><span class="ti-lbl">Forever</span></div>
+    <div class="ti-sep"></div>
+    <div class="ti"><span class="ti-val">Zero</span><span class="ti-lbl">Logs</span></div>
+    <div class="ti-sep"></div>
   </div>
 </div>
 
-<!-- DOWNLOADS -->
-<section id="downloads">
-  <div class="dhead reveal">
-    <div class="slabel">Free Tools</div>
-    <h2 class="stitle">Download.<br>Deploy. Disappear.</h2>
-  </div>
-  <div class="dgrid">
-
-    <div class="card reveal d1">
-      <div class="cicon"><svg viewBox="0 0 24 24" fill="none" stroke="var(--purple-bright)" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
-      <div class="ctag">Security</div>
-      <div class="ctitle">GhostShield</div>
-      <div class="cdesc">Advanced traffic obfuscation and identity masking. Invisible across every network environment — no footprint, no trace.</div>
-      <div class="cbadges">
-        <span class="cbadge">✓ FUD</span>
-        <span class="cbadge">✓ AV Bypass</span>
-        <span class="cbadge">✓ Free</span>
-      </div>
-      <a href="#" class="cbtn">Download Free <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
-      <div class="cnum">01</div>
+<!-- ══════════ PRODUCTS ══════════ -->
+<section id="products">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="sec-label">Products</div>
+      <h2 class="sec-title">Five tools.<br><span>Zero detections.</span></h2>
     </div>
+    <div class="pgrid rv d1">
 
-    <div class="card reveal d2">
-      <div class="cicon"><svg viewBox="0 0 24 24" fill="none" stroke="var(--purple-bright)" stroke-width="1.5"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
-      <div class="ctag">Developer</div>
-      <div class="ctitle">VoidScript</div>
-      <div class="cdesc">Lightweight scripting engine with built-in obfuscation layers. Write code that runs clean and leaves nothing behind.</div>
-      <div class="cbadges">
-        <span class="cbadge">✓ FUD</span>
-        <span class="cbadge">✓ Obfuscated</span>
-        <span class="cbadge">✓ Free</span>
+      <!-- Fortnite Free -->
+      <div class="pcard" data-product="fortnite-free" data-name="Fortnite Free" data-game="Fortnite">
+        <div class="pcard-game"><span class="pgame-dot"></span>Fortnite</div>
+        <div class="pcard-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+        </div>
+        <div class="pcard-name">Free</div>
+        <div class="pcard-desc">Full-featured free tier. Aimbot, ESP, and misc features for Fortnite. Updated daily to stay ahead of every patch.</div>
+        <div class="pcard-tag"><span class="pcard-tag-dot"></span>Fully Undetected</div>
+        <div class="pcard-dl">
+          <span>Download</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M7 7h10v10"/></svg>
+        </div>
       </div>
-      <a href="#" class="cbtn">Download Free <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
-      <div class="cnum">02</div>
-    </div>
 
-    <div class="card reveal d3">
-      <div class="cicon"><svg viewBox="0 0 24 24" fill="none" stroke="var(--purple-bright)" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div>
-      <div class="ctag">OSINT</div>
-      <div class="ctitle">ShadowSearch</div>
-      <div class="cdesc">Aggregated intel across clearnet and deep sources. Gather everything, expose nothing about yourself.</div>
-      <div class="cbadges">
-        <span class="cbadge">✓ Zero Footprint</span>
-        <span class="cbadge">✓ Free</span>
+      <!-- Fortnite Perm -->
+      <div class="pcard" data-product="fortnite-perm" data-name="Fortnite Perm" data-game="Fortnite">
+        <div class="pcard-game"><span class="pgame-dot"></span>Fortnite</div>
+        <div class="pcard-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+        </div>
+        <div class="pcard-name">Perm</div>
+        <div class="pcard-desc">Permanent bypass solution. Kernel-level injection with hardware ID spoofing. Built to survive every anti-cheat update.</div>
+        <div class="pcard-tag"><span class="pcard-tag-dot"></span>Fully Undetected</div>
+        <div class="pcard-dl">
+          <span>Download</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M7 7h10v10"/></svg>
+        </div>
       </div>
-      <a href="#" class="cbtn">Download Free <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
-      <div class="cnum">03</div>
-    </div>
 
-    <div class="card reveal d1">
-      <div class="cicon"><svg viewBox="0 0 24 24" fill="none" stroke="var(--purple-bright)" stroke-width="1.5"><rect x="2" y="3" width="20" height="14" rx="2"/><polyline points="8 21 12 17 16 21"/></svg></div>
-      <div class="ctag">Automation</div>
-      <div class="ctitle">PhantomBot</div>
-      <div class="cdesc">Headless automation engine with AI decision trees. Bypass CAPTCHAs, automate silently, scale without limits.</div>
-      <div class="cbadges">
-        <span class="cbadge">✓ FUD</span>
-        <span class="cbadge">✓ CAPTCHA Bypass</span>
-        <span class="cbadge">✓ Free</span>
+      <!-- Fortnite Temp -->
+      <div class="pcard" data-product="fortnite-temp" data-name="Fortnite Temp" data-game="Fortnite">
+        <div class="pcard-game"><span class="pgame-dot"></span>Fortnite</div>
+        <div class="pcard-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        </div>
+        <div class="pcard-name">Temp</div>
+        <div class="pcard-desc">Session-based cheat that leaves zero persistent traces. Loads in memory, vanishes on reboot. Perfect for tournament play.</div>
+        <div class="pcard-tag"><span class="pcard-tag-dot"></span>Fully Undetected</div>
+        <div class="pcard-dl">
+          <span>Download</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M7 7h10v10"/></svg>
+        </div>
       </div>
-      <a href="#" class="cbtn">Download Free <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
-      <div class="cnum">04</div>
-    </div>
 
-    <div class="card reveal d2">
-      <div class="cicon"><svg viewBox="0 0 24 24" fill="none" stroke="var(--purple-bright)" stroke-width="1.5"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></div>
-      <div class="ctag">Encryption</div>
-      <div class="ctitle">NullVault</div>
-      <div class="cdesc">Post-quantum local encryption vault. Store your secrets behind cryptographic walls nothing can break.</div>
-      <div class="cbadges">
-        <span class="cbadge">✓ Post-Quantum</span>
-        <span class="cbadge">✓ Offline</span>
-        <span class="cbadge">✓ Free</span>
+      <!-- Cleaner -->
+      <div class="pcard" data-product="cleaner" data-name="Cleaner" data-game="Universal">
+        <div class="pcard-game"><span class="pgame-dot"></span>Universal</div>
+        <div class="pcard-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/></svg>
+        </div>
+        <div class="pcard-name">Cleaner</div>
+        <div class="pcard-desc">Wipe every trace from your system — logs, registry keys, temp files, event viewer entries. Clean in under 30 seconds.</div>
+        <div class="pcard-tag"><span class="pcard-tag-dot"></span>Zero Traces</div>
+        <div class="pcard-dl">
+          <span>Download</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M7 7h10v10"/></svg>
+        </div>
       </div>
-      <a href="#" class="cbtn">Download Free <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
-      <div class="cnum">05</div>
-    </div>
 
-    <div class="card reveal d3">
-      <div class="cicon"><svg viewBox="0 0 24 24" fill="none" stroke="var(--purple-bright)" stroke-width="1.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
-      <div class="ctag">Monitoring</div>
-      <div class="ctitle">EchoTrace</div>
-      <div class="cdesc">Real-time traffic analysis and anomaly detection. Know exactly what's running on your systems, always.</div>
-      <div class="cbadges">
-        <span class="cbadge">✓ Real-Time</span>
-        <span class="cbadge">✓ Passive Mode</span>
-        <span class="cbadge">✓ Free</span>
+      <!-- CS2 -->
+      <div class="pcard" data-product="cs2" data-name="CS2" data-game="Counter-Strike 2">
+        <div class="pcard-game"><span class="pgame-dot"></span>Counter-Strike 2</div>
+        <div class="pcard-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="9"/><line x1="12" y1="3" x2="12" y2="6"/><line x1="12" y1="18" x2="12" y2="21"/><line x1="3" y1="12" x2="6" y2="12"/><line x1="18" y1="12" x2="21" y2="12"/></svg>
+        </div>
+        <div class="pcard-name">CS2</div>
+        <div class="pcard-desc">The most precise CS2 package on the market. Aimbot with humanised smoothing, wallhack, radar, and anti-aim. VAC-proof.</div>
+        <div class="pcard-tag"><span class="pcard-tag-dot"></span>Fully Undetected</div>
+        <div class="pcard-dl">
+          <span>Download</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M7 7h10v10"/></svg>
+        </div>
       </div>
-      <a href="#" class="cbtn">Download Free <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
-      <div class="cnum">06</div>
-    </div>
 
+    </div>
   </div>
 </section>
 
-<!-- FUD BANNER -->
-<div id="fud-banner">
-  <div class="fud-inner reveal">
-    <div class="fud-glow"></div>
-    <div>
-      <div class="slabel">Detection Status</div>
-      <div class="fud-title">Fully Undetected.<br><span>Every. Single. Build.</span></div>
-      <p class="fud-sub">Every tool shipped by Unknown.xyz is tested against all major AV engines before release. We don't ship until the scan comes back clean. Zero detections — that's not a promise, it's our standard.</p>
-    </div>
-    <div class="fud-stats">
-      <div class="fud-stat">
-        <div class="fud-stat-num">0/72</div>
-        <div class="fud-stat-lbl">VirusTotal Detections</div>
-      </div>
-      <div class="fud-stat">
-        <div class="fud-stat-num">100%</div>
-        <div class="fud-stat-lbl">FUD Rate</div>
-      </div>
-      <div class="fud-stat">
-        <div class="fud-stat-num">Daily</div>
-        <div class="fud-stat-lbl">Signature Updates</div>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- FEATURES -->
+<!-- ══════════ FEATURES ══════════ -->
 <section id="features">
-  <div class="finner">
-    <div class="fhead">
-      <div class="reveal">
-        <div class="slabel">Why Unknown</div>
-        <h2 class="stitle">Built for<br>the edge.</h2>
-      </div>
-      <p class="fdesc reveal d2">We don't build for the mainstream. Every tool in the Unknown.xyz ecosystem is engineered for those who demand performance, privacy, and power — no compromises, no exceptions.</p>
-    </div>
-    <div class="fgrid reveal">
+  <div class="features-band">
+    <div class="features-row rv">
 
-      <div class="fi">
-        <div class="fi-num">01</div>
-        <svg class="fi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-        <div class="fi-name">Fully Undetected</div>
-        <div class="fi-text">Every release is tested and certified FUD before shipping. Bypass every major AV engine, every time.</div>
+      <div class="feat">
+        <svg class="feat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        <div class="feat-name">Fully Undetected</div>
+        <div class="feat-text">Every build is tested against all major anti-cheat systems before release. We don't ship until it's clean.</div>
       </div>
 
-      <div class="fi">
-        <div class="fi-num">02</div>
-        <svg class="fi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg>
-        <div class="fi-name">Zero Logs</div>
-        <div class="fi-text">No telemetry. No analytics. No callbacks home. What you do with our tools is your business alone.</div>
+      <div class="feat">
+        <svg class="feat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+        <div class="feat-name">Daily Updates</div>
+        <div class="feat-text">Anti-cheat signatures change. Our tools change faster. New builds drop every day to keep you protected.</div>
       </div>
 
-      <div class="fi">
-        <div class="fi-num">03</div>
-        <svg class="fi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-        <div class="fi-name">Instant Deploy</div>
-        <div class="fi-text">Portable binaries with zero dependencies. Drop and run on any machine in under 10 seconds flat.</div>
+      <div class="feat">
+        <svg class="feat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+        <div class="feat-name">Zero Logs</div>
+        <div class="feat-text">No telemetry. No usage data. No phone home. What you do stays between you and your machine, full stop.</div>
       </div>
 
-      <div class="fi">
-        <div class="fi-num">04</div>
-        <svg class="fi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
-        <div class="fi-name">Daily Updates</div>
-        <div class="fi-text">Silent auto-updates keep your tools ahead of new signatures, patches, and detection systems daily.</div>
-      </div>
-
-      <div class="fi">
-        <div class="fi-num">05</div>
-        <svg class="fi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-        <div class="fi-name">E2E Encrypted</div>
-        <div class="fi-text">Every data path uses post-quantum end-to-end encryption. Your sessions are sealed from the start.</div>
-      </div>
-
-      <div class="fi">
-        <div class="fi-num">06</div>
-        <svg class="fi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-        <div class="fi-name">Open Source</div>
-        <div class="fi-text">Every line of code is public. Audited by our community. No hidden backdoors — verified by thousands.</div>
+      <div class="feat">
+        <svg class="feat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        <div class="feat-name">4,800+ Members</div>
+        <div class="feat-text">One of the largest underground gaming communities. Real support, real updates, real people who know what they're doing.</div>
       </div>
 
     </div>
   </div>
 </section>
 
-<!-- COMMUNITY -->
+<!-- ══════════ COMMUNITY ══════════ -->
 <section id="community">
-  <div class="com-inner reveal">
-    <div class="com-glow"></div>
-    <div class="com-top-line"></div>
-    <div class="com-content">
-      <div>
-        <div class="live-b"><div class="ldot"></div>Live Now</div>
-        <div class="com-num" id="counter">—</div>
-        <div class="com-numlbl">Members Online</div>
-      </div>
-      <div>
-        <div class="slabel">Community</div>
-        <h2 class="com-title">Join the<br>Underground.</h2>
-        <p class="com-desc">The Unknown.xyz Discord is where the tools get built, updated, and discussed. Get early access to new releases, FUD updates, bypass methods, and connect with thousands of builders operating at the edge.</p>
-        <a href="https://discord.gg/unknown" class="discord-btn">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057c.002.022.015.043.033.053a19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03z"/></svg>
-          Join Discord Server
-        </a>
-        <div class="com-perks">
-          <div class="perk"><div class="perk-dot"></div>Early access to every new tool release</div>
-          <div class="perk"><div class="perk-dot"></div>Daily FUD status updates and signature alerts</div>
-          <div class="perk"><div class="perk-dot"></div>Private bypass methods and techniques</div>
-          <div class="perk"><div class="perk-dot"></div>Direct access to the Unknown.xyz dev team</div>
+  <div class="wrap">
+    <div class="com-box rv">
+      <div class="com-noise"></div>
+      <div class="com-gradient"></div>
+      <div class="com-top"></div>
+      <div class="com-inner">
+        <div class="com-stat-wrap">
+          <div class="com-live"><div class="ldot"></div>Live</div>
+          <div class="com-number" id="counter">—</div>
+          <div class="com-numlbl">Members online</div>
+        </div>
+        <div class="com-right">
+          <div class="sec-label">Community</div>
+          <h2 class="com-title">Join the<br>Underground.</h2>
+          <p class="com-desc">Get early access to every release, FUD status alerts, and direct access to the Unknown.xyz team. The Discord is where everything happens first.</p>
+          <a href="https://discord.gg/unknown" class="discord-big">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057c.002.022.015.043.033.053a19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03z"/></svg>
+            Join Discord Server
+          </a>
+          <div class="com-perks">
+            <div class="cp"><div class="cp-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></div>Early tool releases</div>
+            <div class="cp"><div class="cp-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></div>Daily FUD alerts</div>
+            <div class="cp"><div class="cp-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></div>Dev team access</div>
+            <div class="cp"><div class="cp-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></div>Private bypass guides</div>
+          </div>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- FOOTER -->
+<!-- ══════════ FOOTER ══════════ -->
 <footer>
   <div class="ft">
     <div>
-      <div class="fb-brand">Unknown.xyz</div>
-      <div class="fb-tag">Premium underground tools for the next generation of builders.</div>
+      <div class="f-brand"><span class="f-brand-dot"></span>Unknown.xyz</div>
+      <div class="f-tagline">The Unknown Starts Here.</div>
     </div>
-    <div class="flcol">
-      <h4>Tools</h4>
+    <div class="fcol">
+      <h4>Products</h4>
       <ul>
-        <li><a href="#">GhostShield</a></li>
-        <li><a href="#">VoidScript</a></li>
-        <li><a href="#">ShadowSearch</a></li>
-        <li><a href="#">PhantomBot</a></li>
-        <li><a href="#">NullVault</a></li>
-        <li><a href="#">EchoTrace</a></li>
+        <li><a href="#">Fortnite Free</a></li>
+        <li><a href="#">Fortnite Perm</a></li>
+        <li><a href="#">Fortnite Temp</a></li>
+        <li><a href="#">Cleaner</a></li>
+        <li><a href="#">CS2</a></li>
       </ul>
     </div>
-    <div class="flcol">
-      <h4>Company</h4>
-      <ul>
-        <li><a href="#">About</a></li>
-        <li><a href="#">Changelog</a></li>
-        <li><a href="#">Security</a></li>
-        <li><a href="#">Contact</a></li>
-      </ul>
-    </div>
-    <div class="flcol">
+    <div class="fcol">
       <h4>Legal</h4>
       <ul>
         <li><a href="#">Privacy Policy</a></li>
         <li><a href="#">Terms of Use</a></li>
-        <li><a href="#">License</a></li>
+        <li><a href="#">Disclaimer</a></li>
+      </ul>
+    </div>
+    <div class="fcol">
+      <h4>Links</h4>
+      <ul>
+        <li><a href="https://discord.gg/unknown">Discord</a></li>
+        <li><a href="#">Status</a></li>
+        <li><a href="#">Contact</a></li>
       </ul>
     </div>
   </div>
   <div class="fb">
     <div class="fc">© 2025 Unknown.xyz — All rights reserved.</div>
-    <div class="fsoc">
-      <a href="https://discord.gg/unknown" class="sl" aria-label="Discord">
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057c.002.022.015.043.033.053a19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03z"/></svg>
-      </a>
-      <a href="#" class="sl" aria-label="GitHub">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
-      </a>
-    </div>
+    <a href="https://discord.gg/unknown" class="f-disc">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057c.002.022.015.043.033.053a19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03z"/></svg>
+      Discord
+    </a>
   </div>
 </footer>
 
+<!-- ══════════ DOWNLOAD MODAL ══════════ -->
+<div class="modal-bg" id="modal-bg">
+  <div class="modal" id="modal">
+    <div class="modal-top-line"></div>
+    <div class="modal-body">
+      <button class="modal-close" id="modal-close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+      <div class="modal-kicker"><span class="modal-kicker-dot"></span><span id="modal-game">Fortnite</span></div>
+      <div class="modal-title" id="modal-title">Fortnite Free</div>
+      <div class="modal-product" id="modal-desc">Loading...</div>
+      <div class="modal-tag"><span class="pcard-tag-dot"></span><span id="modal-tag-text">Fully Undetected</span></div>
+      <div class="modal-links" id="modal-links"></div>
+      <div class="modal-note">Always verify checksums. Never share your HWID with third parties.</div>
+    </div>
+  </div>
+</div>
+
 <script>
+/* ── DATA ── */
+const PRODUCTS = {
+  'fortnite-free': {
+    name: 'Fortnite Free',
+    game: 'Fortnite',
+    tag: 'Fully Undetected',
+    desc: 'Full-featured free tier built for Fortnite. Aimbot with smooth humanised movement, full ESP, and misc features. Updated every day to stay ahead.',
+    links: [
+      { name: 'Primary Download', sub: 'v4.1.0 — 2.4 MB', url: 'https://example.com/download/fortnite-free' },
+      { name: 'Mirror Download', sub: 'Backup server', url: 'https://example.com/download/fortnite-free-mirror' },
+      { name: 'Setup Guide', sub: 'Read before running', url: 'https://example.com/guide/fortnite-free' },
+    ]
+  },
+  'fortnite-perm': {
+    name: 'Fortnite Perm',
+    game: 'Fortnite',
+    tag: 'Fully Undetected',
+    desc: 'Permanent kernel-level bypass with hardware ID spoofing. Survives account bans and anti-cheat updates. The most stable Fortnite cheat available.',
+    links: [
+      { name: 'Primary Download', sub: 'v4.1.0 — 3.8 MB', url: 'https://example.com/download/fortnite-perm' },
+      { name: 'Mirror Download', sub: 'Backup server', url: 'https://example.com/download/fortnite-perm-mirror' },
+      { name: 'Setup Guide', sub: 'Read before running', url: 'https://example.com/guide/fortnite-perm' },
+    ]
+  },
+  'fortnite-temp': {
+    name: 'Fortnite Temp',
+    game: 'Fortnite',
+    tag: 'Fully Undetected',
+    desc: 'Session-based loader that lives entirely in memory. Leaves zero persistent traces on disk or registry. Wipes itself clean on every reboot.',
+    links: [
+      { name: 'Primary Download', sub: 'v4.1.0 — 1.9 MB', url: 'https://example.com/download/fortnite-temp' },
+      { name: 'Mirror Download', sub: 'Backup server', url: 'https://example.com/download/fortnite-temp-mirror' },
+      { name: 'Setup Guide', sub: 'Read before running', url: 'https://example.com/guide/fortnite-temp' },
+    ]
+  },
+  'cleaner': {
+    name: 'Cleaner',
+    game: 'Universal',
+    tag: 'Zero Traces',
+    desc: 'Deep-clean your system in under 30 seconds. Removes logs, temp files, registry entries, event viewer records, and any traces left by third-party software.',
+    links: [
+      { name: 'Primary Download', sub: 'v2.3.0 — 890 KB', url: 'https://example.com/download/cleaner' },
+      { name: 'Mirror Download', sub: 'Backup server', url: 'https://example.com/download/cleaner-mirror' },
+      { name: 'Setup Guide', sub: 'Read before running', url: 'https://example.com/guide/cleaner' },
+    ]
+  },
+  'cs2': {
+    name: 'CS2',
+    game: 'Counter-Strike 2',
+    tag: 'Fully Undetected',
+    desc: 'The most precise CS2 package on the market. Aimbot with humanised smoothing, ESP, radar hack, anti-aim, and a built-in HWID spoofer. VAC-proof.',
+    links: [
+      { name: 'Primary Download', sub: 'v3.7.2 — 4.1 MB', url: 'https://example.com/download/cs2' },
+      { name: 'Mirror Download', sub: 'Backup server', url: 'https://example.com/download/cs2-mirror' },
+      { name: 'Setup Guide', sub: 'Read before running', url: 'https://example.com/guide/cs2' },
+    ]
+  }
+};
+
 /* ── CURSOR ── */
-const cd = document.getElementById('cur-d');
-const cr = document.getElementById('cur-r');
+const cd=document.getElementById('cd'),cr=document.getElementById('cr');
 let mx=0,my=0,rx=0,ry=0;
 document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY});
 (function tick(){
   cd.style.left=mx+'px';cd.style.top=my+'px';
-  rx+=(mx-rx)*.13;ry+=(my-ry)*.13;
+  rx+=(mx-rx)*.12;ry+=(my-ry)*.12;
   cr.style.left=rx+'px';cr.style.top=ry+'px';
   requestAnimationFrame(tick);
 })();
-document.querySelectorAll('a,button,.card,.fi').forEach(el=>{
-  el.addEventListener('mouseenter',()=>document.body.classList.add('hov'));
-  el.addEventListener('mouseleave',()=>document.body.classList.remove('hov'));
+document.querySelectorAll('a,button,.pcard,.feat').forEach(el=>{
+  el.addEventListener('mouseenter',()=>document.body.classList.add('h'));
+  el.addEventListener('mouseleave',()=>document.body.classList.remove('h'));
 });
 
-/* ── NAV SCROLL ── */
+/* ── NAV STICK ── */
 const nav=document.getElementById('nav');
-window.addEventListener('scroll',()=>nav.classList.toggle('sc',scrollY>40),{passive:true});
+window.addEventListener('scroll',()=>nav.classList.toggle('stuck',scrollY>30),{passive:true});
 
 /* ── PARTICLES ── */
-const cvs=document.getElementById('bgc');
-const c=cvs.getContext('2d');
+const cvs=document.getElementById('bgc'),ctx=cvs.getContext('2d');
 let W,H;
 const rsz=()=>{W=cvs.width=innerWidth;H=cvs.height=innerHeight};
 rsz();window.addEventListener('resize',rsz,{passive:true});
-
-function Pt(){this.reset()}
-Pt.prototype.reset=function(){
-  this.x=Math.random()*W;this.y=Math.random()*H;
-  this.vx=(Math.random()-.5)*.28;this.vy=(Math.random()-.5)*.28;
-  this.r=Math.random()*1.4+.25;this.a=Math.random()*.55+.08;
-};
-Pt.prototype.tick=function(){
-  this.x+=this.vx;this.y+=this.vy;
-  if(this.x<0||this.x>W)this.vx*=-1;
-  if(this.y<0||this.y>H)this.vy*=-1;
-};
-Pt.prototype.draw=function(){
-  c.beginPath();c.arc(this.x,this.y,this.r,0,Math.PI*2);
-  c.fillStyle=`rgba(168,85,247,${this.a})`;c.fill();
-};
-
-const pts=Array.from({length:75},()=>new Pt());
-
+function Pt(){this.x=Math.random()*W;this.y=Math.random()*H;this.vx=(Math.random()-.5)*.22;this.vy=(Math.random()-.5)*.22;this.r=Math.random()*1.2+.2;this.a=Math.random()*.4+.06}
+Pt.prototype.t=function(){this.x+=this.vx;this.y+=this.vy;if(this.x<0||this.x>W)this.vx*=-1;if(this.y<0||this.y>H)this.vy*=-1};
+Pt.prototype.d=function(){ctx.beginPath();ctx.arc(this.x,this.y,this.r,0,Math.PI*2);ctx.fillStyle=`rgba(124,58,237,${this.a})`;ctx.fill()};
+const pts=Array.from({length:60},()=>new Pt());
 (function frame(){
-  c.clearRect(0,0,W,H);
-  pts.forEach(p=>{p.tick();p.draw()});
-  for(let i=0;i<pts.length;i++){
-    for(let j=i+1;j<pts.length;j++){
-      const dx=pts[i].x-pts[j].x,dy=pts[i].y-pts[j].y;
-      const d=Math.sqrt(dx*dx+dy*dy);
-      if(d<125){
-        c.beginPath();c.moveTo(pts[i].x,pts[i].y);c.lineTo(pts[j].x,pts[j].y);
-        c.strokeStyle=`rgba(138,43,226,${.13*(1-d/125)})`;c.lineWidth=.5;c.stroke();
-      }
-    }
+  ctx.clearRect(0,0,W,H);
+  pts.forEach(p=>{p.t();p.d()});
+  for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){
+    const dx=pts[i].x-pts[j].x,dy=pts[i].y-pts[j].y,d=Math.sqrt(dx*dx+dy*dy);
+    if(d<110){ctx.beginPath();ctx.moveTo(pts[i].x,pts[i].y);ctx.lineTo(pts[j].x,pts[j].y);ctx.strokeStyle=`rgba(124,58,237,${.1*(1-d/110)})`;ctx.lineWidth=.5;ctx.stroke()}
   }
   requestAnimationFrame(frame);
 })();
 
 /* ── SCROLL REVEAL ── */
-const obs=new IntersectionObserver(en=>en.forEach(e=>{if(e.isIntersecting)e.target.classList.add('vis')}),{threshold:.1});
-document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('on')}),{threshold:.08});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 
 /* ── LIVE COUNTER ── */
 const cel=document.getElementById('counter');
 let started=false;
-
-function animCount(el,from,to,ms){
+function anim(el,from,to,ms){
   const s=performance.now();
-  (function up(now){
-    const t=Math.min((now-s)/ms,1);
-    const e=1-Math.pow(1-t,4);
+  (function u(now){
+    const t=Math.min((now-s)/ms,1),e=1-Math.pow(1-t,4);
     el.textContent=Math.floor(from+(to-from)*e).toLocaleString();
-    if(t<1)requestAnimationFrame(up);
+    if(t<1)requestAnimationFrame(u);
   })(performance.now());
 }
+async function loadCnt(){
+  try{const r=await fetch('/api/visitors');const d=await r.json();anim(cel,0,d.count,2000);}
+  catch{anim(cel,0,4812,2000);}
+}
+setInterval(()=>{
+  if(!document.hidden&&started)fetch('/api/visitors').then(r=>r.json()).then(d=>{anim(cel,parseInt(cel.textContent.replace(/,/g,''))||0,d.count,800)}).catch(()=>{});
+},10000);
+const cio=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting&&!started){started=true;loadCnt();cio.disconnect()}})},{threshold:.4});
+cio.observe(cel);
 
-async function loadCount(){
-  try{
-    const r=await fetch('/api/visitors');
-    const d=await r.json();
-    animCount(cel,0,d.count,2200);
-  }catch{animCount(cel,0,4217,2200)}
+/* ── HERO PARALLAX ── */
+window.addEventListener('scroll',()=>{
+  const h=document.getElementById('hero'),s=scrollY;
+  h.style.transform=`translateY(${s*.25}px)`;
+  h.style.opacity=Math.max(0,1-s/500);
+},{passive:true});
+
+/* ── MODAL ── */
+const mbg=document.getElementById('modal-bg');
+const mclose=document.getElementById('modal-close');
+
+function openModal(id){
+  const p=PRODUCTS[id];if(!p)return;
+  document.getElementById('modal-game').textContent=p.game;
+  document.getElementById('modal-title').textContent=p.name;
+  document.getElementById('modal-desc').textContent=p.desc;
+  document.getElementById('modal-tag-text').textContent=p.tag;
+
+  const container=document.getElementById('modal-links');
+  container.innerHTML='';
+  p.links.forEach(l=>{
+    const a=document.createElement('a');
+    a.href=l.url;a.target='_blank';a.rel='noopener noreferrer';
+    a.className='modal-link';
+    a.innerHTML=`
+      <div class="ml-left">
+        <div class="ml-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        </div>
+        <div>
+          <div class="ml-name">${l.name}</div>
+          <div class="ml-sub">${l.sub}</div>
+        </div>
+      </div>
+      <svg class="ml-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M7 7h10v10"/></svg>
+    `;
+    container.appendChild(a);
+  });
+
+  mbg.classList.add('open');
+  document.body.style.overflow='hidden';
 }
 
-// refresh every 10s silently
-setInterval(()=>{
-  if(!document.hidden&&started){
-    fetch('/api/visitors').then(r=>r.json()).then(d=>{
-      const cur=parseInt(cel.textContent.replace(/,/g,''))||0;
-      animCount(cel,cur,d.count,900);
-    }).catch(()=>{});
-  }
-},10000);
+function closeModal(){
+  mbg.classList.remove('open');
+  document.body.style.overflow='';
+}
 
-const co=new IntersectionObserver(en=>{
-  en.forEach(e=>{
-    if(e.isIntersecting&&!started){started=true;loadCount();co.disconnect()}
+mclose.addEventListener('click',closeModal);
+mbg.addEventListener('click',e=>{if(e.target===mbg)closeModal()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+
+document.querySelectorAll('.pcard').forEach(card=>{
+  card.addEventListener('click',()=>{
+    const id=card.getAttribute('data-product');
+    openModal(id);
   });
-},{threshold:.4});
-co.observe(cel);
+});
 
-/* ── PARALLAX HERO ── */
-window.addEventListener('scroll',()=>{
-  const h=document.getElementById('hero');
-  const s=scrollY;
-  h.style.transform=`translateY(${s*.28}px)`;
-  h.style.opacity=Math.max(0,1-s/550);
-},{passive:true});
+/* also wire the dl button specifically */
+document.querySelectorAll('.pcard-dl').forEach(btn=>{
+  btn.addEventListener('click',e=>{
+    e.stopPropagation();
+    const card=btn.closest('.pcard');
+    const id=card.getAttribute('data-product');
+    openModal(id);
+  });
+});
 </script>
 </body>
 </html>
